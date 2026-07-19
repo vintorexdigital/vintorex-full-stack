@@ -1,0 +1,20 @@
+import dotenv from 'dotenv';
+import mongoose from 'mongoose';
+
+dotenv.config();
+
+export async function connectDB() {
+  const uri = process.env.MONGODB_URI;
+  if (!uri) {
+    throw new Error('MONGODB_URI is not set in environment');
+  }
+  try {
+    await mongoose.connect(uri, { dbName: 'vintorex' });
+    console.log('MongoDB connected: vintorex-full-stack cluster');
+  } catch (err) {
+    console.error('MongoDB connection error:', err);
+    process.exit(1);
+  }
+}
+
+export default connectDB;
